@@ -9,7 +9,7 @@
 
 Zero-dependency **MIT** Model Context Protocol (MCP) server, coding-agent skill, and offline HTML5/GSAP scene validator for **[ChalkMotion](https://chalkmotion.app)**.
 
-Turn **any codebase, product brief, pitch deck, PDF, or syllabus** into 30fps animated videos (**SaaS product launches, feature demos, architecture walkthroughs, pitch explainers, and interactive courses**) directly from **Claude Code, Cursor, Antigravity, Codex, Windsurf, or Claude Desktop** — your coding agent acts as the creative brain while ChalkMotion's cloud engine handles illustrated worlds, voiceover, word-synced captions, and parallel Chromium rendering.
+Turn **any codebase, product brief, pitch deck, PDF, or syllabus** into 30fps animated videos (**SaaS product launches, feature demos, architecture walkthroughs, pitch explainers, and interactive courses**) directly from **Antigravity, Claude Code, Cursor, Codex, Windsurf, or Claude Desktop** — **bring your own frontier brain (recommended: Gemini 4 Neon, Gemini 4 Helium, or Claude Sonnet/Opus)** to choreograph bespoke illustrated worlds, movable 2×2 transparent sprites, and sleek modern studio teaching boards while ChalkMotion's cloud engine handles voiceover, word-synced captions, and parallel Chromium rendering.
 
 > **Open-Source vs Cloud Engine:** This repository (`chalkmotion-mcp`, the offline `validate` CLI, and `skills/chalkmotion/SKILL.md`) is 100% MIT-licensed with zero runtime dependencies. Public tools (`chalkmotion_health`, `chalkmotion_list_styles`, `chalkmotion_draft_course_ad_prompt`, `chalkmotion_validate_scenes`) and `npx chalkmotion-mcp validate` run free with zero credits. Asset generation and parallel 30fps Chromium rendering run on ChalkMotion's managed cloud backend (`https://chalkmotion.app`), requiring a `cm_live_...` API key.
 
@@ -23,15 +23,17 @@ Turn **any codebase, product brief, pitch deck, PDF, or syllabus** into 30fps an
 
 ---
 
-## How BYO-Brain Works
+## How BYO-Brain Works (Recommended Brains: Gemini 4 Neon · Gemini 4 Helium · Claude)
+
+Why BYO-Brain? Frontier reasoning models (**Gemini 4 Neon**, **Gemini 4 Helium**, or **Claude Sonnet/Opus**) choreograph cinema-grade SVG/GSAP motion, physical 2×2 transparent sprite animations, and sleek modern studio teaching boards at **\$0 extra LLM cost on ChalkMotion's side** — you bring your coding agent's brain, and ChalkMotion handles audio, sprite slicing, validation, and 30fps parallel Chromium rendering:
 
 ```text
 Local PDF / Codebase / Deck
         │
-        ▼  1. Your coding agent reads source material locally
+        ▼  1. Your frontier coding agent (Gemini 4 Neon / Helium / Claude) reads source material locally
 chalkmotion_prepare_assets (+ optional chalkmotion_upload_asset)
-        │  -> Cartesia TTS (or BYO voice) + Soniox/Deepgram word timestamps + illustrated worlds/sprites
-        ▼  2. Your coding agent authors bespoke scene_0X.raw.html (HTML5/SVG/GSAP + window.__CM_SEEK)
+        │  -> Cartesia TTS (or BYO voice) + Soniox/Deepgram word timestamps + full-bleed worlds + 2×2 BFS transparent sprites
+        ▼  2. Your coding agent authors bespoke scene_0X.raw.html (1:1 #camera_rig, moving sprites, Modern Studio Teaching Board)
 chalkmotion_validate_scenes  (free, offline craft & determinism linter)
         │
         ▼  3. Cloud parallel Chromium frame-stepping + WCAG contrast + word-synced captions + -16.5 LUFS mix

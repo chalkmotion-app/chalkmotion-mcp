@@ -889,12 +889,12 @@ Languages: **Open worldwide** — accepts any ISO-639-1 / BCP-47 code or languag
 
 const BYOB_GUIDE_MD = `# ChalkMotion BYO-Brain Workflow (1 -> 200 Scenes)
 
-Use your coding agent's frontier reasoning as the **brain**, and ChalkMotion as the **scalable media + parallel E2B rendering factory**:
+Use your coding agent's frontier reasoning (**recommended: Gemini 4 Neon, Gemini 4 Helium, or Claude Sonnet/Opus**) as the **creative brain**, and ChalkMotion as the **scalable media + parallel E2B rendering factory**:
 
 1. **Read source materials locally:** Your coding agent reads PDFs, slide decks, syllabi, codebases, voice recordings, and images directly on disk.
-2. **Optional BYO asset uploads:** Call \`chalkmotion_prepare_assets\` with \`await_uploads: true\`, stream local voice recordings / hero images / logos via \`chalkmotion_upload_asset\`, then call \`chalkmotion_start_prepare\`.
-3. **Prepare assets (\`chalkmotion_prepare_assets\`):** Synthesizes Cartesia TTS (or aligns BYO voice audio) + Soniox/Deepgram word timestamps + starter/BYO art. Poll \`chalkmotion_get_byob_job\` until \`stage: "assets_ready"\`.
-4. **Author & lint bespoke HTML5/SVG/GSAP scenes:** Write \`scene_0X.raw.html\` (\`<!doctype html>\`, local \`./gsap.min.js\`, \`window.__CM_SEEK(t)\`, 55–85 GSAP tweens, bottom caption zone clear, zero slide-deck boilerplate) and verify offline with \`chalkmotion_validate_scenes\` (zero credits).
+2. **Optional BYO asset uploads:** Call \`chalkmotion_prepare_assets\` with \`await_uploads: true\`, stream local voice recordings / full-bleed worlds / 2×2 magenta-chroma sprite sheets / logos via \`chalkmotion_upload_asset\`, then call \`chalkmotion_start_prepare\`.
+3. **Prepare assets (\`chalkmotion_prepare_assets\`):** Synthesizes Cartesia TTS (or aligns BYO voice audio) + Soniox/Deepgram word timestamps + starter/BYO worlds & BFS-sliced transparent sprites. Poll \`chalkmotion_get_byob_job\` until \`stage: "assets_ready"\`.
+4. **Author & lint bespoke HTML5/SVG/GSAP scenes:** Write \`scene_0X.raw.html\` (\`<!doctype html>\`, local \`./gsap.min.js\`, \`window.__CM_SEEK(t)\`, exact \`W×H\` \`#camera_rig\` single-curve camera lock, movable transparent sprites, zero \`backdrop-filter: blur()\`, zero dark SaaS pills/HUD cards, zero dashed rings, \`opacity="0"\` initially on \`marker-end\` arrows so arrowheads never float early, pure Z-spin on rotors inside a fixed 3D wrapper, fade out prior beat labels, keep labels in \`x=11%..89%\` & above caption safe zone). For concept/formula beats, use a **Modern Studio Teaching Board** (velvet midnight-indigo \`#0E1525\` + subtle dot grid, or sunlit ivory \`#F8F6F1\` — never an old dusty green classroom blackboard). Verify offline with \`chalkmotion_validate_scenes\` (zero credits).
 5. **Render & QA (\`chalkmotion_render_scene_pack\`):** Validates HTML + WCAG contrast, injects word-synced captions, dynamically shards \`> shard_size\` scenes across parallel E2B sandboxes, masters \`-16.5 LUFS\` audio, and emits MP4 + contact sheet + QA grid. Use \`only_scenes\` for fast single-scene patches.
 `;
 
