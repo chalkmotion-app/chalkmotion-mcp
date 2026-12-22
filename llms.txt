@@ -30,7 +30,6 @@
 - `chalkmotion_render_scene_pack`
 - `chalkmotion_list_jobs`
 - `chalkmotion_get_job_project`
-- `chalkmotion_render_video`
 
 ## Resources
 - `chalkmotion://guides/flagship-styles`

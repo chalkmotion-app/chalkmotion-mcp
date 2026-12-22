@@ -136,9 +136,8 @@ Checks:
 | `chalkmotion_get_byob_job` | API Key | Poll status, signed preview URLs, word cues, QA grid & final MP4 URL |
 | `chalkmotion_render_scene_pack` | API Key | Step 3: WCAG contrast check, word-synced captions, parallel 30fps HD Chromium render, `-16.5 LUFS` audio master |
 | `chalkmotion_decide_style` | API Key | Ask the style director to recommend the strongest `style_id` |
-| `chalkmotion_list_jobs` | API Key | List cloud video & BYO-Brain jobs with stage and MP4 URLs |
-| `chalkmotion_get_job_project` | API Key | Inspect a cloud job's editable project spec |
-| `chalkmotion_render_video` | API Key | Dispatch a prompt-mode cloud render (1–3 min, 1080p) |
+| `chalkmotion_list_jobs` | API Key | List BYO-Brain jobs with stage and MP4 URLs |
+| `chalkmotion_get_job_project` | API Key | Inspect a rendered job's editable project spec |
 
 ### MCP Resources
 - `chalkmotion://guides/flagship-styles` — When to pick each 16:9 flagship style
