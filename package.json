@@ -22,7 +22,7 @@
     "skills/"
   ],
   "bin": {
-    "chalkmotion-mcp": "./server.mjs"
+    "chalkmotion-mcp": "server.mjs"
   },
   "scripts": {
     "start": "node server.mjs",
