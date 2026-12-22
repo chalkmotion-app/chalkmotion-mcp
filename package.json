@@ -1,0 +1,53 @@
+{
+  "name": "chalkmotion-mcp",
+  "version": "1.2.0",
+  "mcpName": "io.github.chalkmotion-app/chalkmotion-mcp",
+  "description": "Zero-dependency MIT MCP server, coding-agent skill, and offline HTML/GSAP scene validator for ChalkMotion (chalkmotion.app) — turn codebases, pitch decks, and PDFs into 30fps animated videos from Claude Code, Cursor, Codex, Antigravity, and Claude Desktop.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://chalkmotion.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chalkmotion-app/chalkmotion-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chalkmotion-app/chalkmotion-mcp/issues"
+  },
+  "files": [
+    "server.mjs",
+    "README.md",
+    "LICENSE",
+    "llms.txt",
+    "server.json",
+    "skills/"
+  ],
+  "bin": {
+    "chalkmotion-mcp": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/mcp.test.mjs",
+    "validate:example": "node server.mjs validate examples/scene_01.raw.html"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "chalkmotion",
+    "byo-brain",
+    "video-generation",
+    "explainer-video",
+    "saas-demo",
+    "edtech",
+    "animation",
+    "gsap",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity",
+    "windsurf",
+    "agent-skill"
+  ]
+}

@@ -1,0 +1,37 @@
+# chalkmotion-mcp
+
+> Zero-dependency MIT MCP server, coding-agent skill, and offline HTML5/GSAP scene validator connecting Claude Code, Cursor, Antigravity, Codex, Windsurf, and Claude Desktop to ChalkMotion (`https://chalkmotion.app`) — 16:9 landscape-first BYO-Brain media & parallel 30fps cloud rendering factory.
+
+## Install & Endpoints
+- GitHub: `https://github.com/chalkmotion-app/chalkmotion-mcp`
+- npm stdio bridge + offline validator: `npx -y chalkmotion-mcp` (`npx -y chalkmotion-mcp validate <dir-or-html>`)
+- Hosted Streamable HTTP MCP: `https://chalkmotion.app/mcp`
+- Auth: `Authorization: Bearer cm_live_...` or `CHALKMOTION_API_KEY=cm_live_...` (create at `https://chalkmotion.app/#pricing`)
+
+## Core BYO-Brain Workflow
+1. Read user's local PDF / slide deck / syllabus / codebase directly with your coding agent.
+2. Optional local uploads: call `chalkmotion_prepare_assets` with `await_uploads: true`, stream voice clips / hero / sprite sheets / logos via `chalkmotion_upload_asset`, then call `chalkmotion_start_prepare`.
+3. `chalkmotion_prepare_assets`: Cartesia TTS (or BYO voice) + Soniox/Deepgram word-sync + illustrated worlds/sprites -> poll `chalkmotion_get_byob_job` until `stage: "assets_ready"`.
+4. Author bespoke `scene_0X.raw.html` (`<!doctype html>`, `./gsap.min.js`, `window.__CM_SEEK(t)`, `#camera_rig`, caption safe zone clear) and lint offline with `chalkmotion_validate_scenes` (free, zero credits).
+5. `chalkmotion_render_scene_pack`: Validates HTML + WCAG contrast, injects word-synced captions, renders 30fps HD across parallel Chromium sandboxes, masters `-16.5 LUFS` audio, emits MP4 + contact/QA grid (`only_scenes` for fast partial re-renders).
+
+## Public Tools (Free, Zero Auth)
+- `chalkmotion_health`
+- `chalkmotion_list_styles`
+- `chalkmotion_draft_course_ad_prompt`
+- `chalkmotion_validate_scenes`
+
+## Authenticated Cloud Tools (`CHALKMOTION_API_KEY`)
+- `chalkmotion_decide_style`
+- `chalkmotion_prepare_assets`
+- `chalkmotion_upload_asset`
+- `chalkmotion_start_prepare`
+- `chalkmotion_get_byob_job`
+- `chalkmotion_render_scene_pack`
+- `chalkmotion_list_jobs`
+- `chalkmotion_get_job_project`
+- `chalkmotion_render_video`
+
+## Resources
+- `chalkmotion://guides/flagship-styles`
+- `chalkmotion://guides/byob-workflow`

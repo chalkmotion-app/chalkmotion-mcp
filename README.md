@@ -1,0 +1,176 @@
+# ChalkMotion MCP Server (`chalkmotion-mcp`)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Node.js >= 22](https://img.shields.io/badge/node-%3E%3D22.0.0-brightgreen.svg)](https://nodejs.org)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](#)
+
+Zero-dependency **MIT** Model Context Protocol (MCP) server, coding-agent skill, and offline HTML5/GSAP scene validator for **[ChalkMotion](https://chalkmotion.app)**.
+
+Turn **any codebase, product brief, pitch deck, PDF, or syllabus** into 30fps animated videos (**SaaS product launches, feature demos, architecture walkthroughs, pitch explainers, and interactive courses**) directly from **Claude Code, Cursor, Antigravity, Codex, Windsurf, or Claude Desktop** — your coding agent acts as the creative brain while ChalkMotion's cloud engine handles illustrated worlds, voiceover, word-synced captions, and parallel Chromium rendering.
+
+> **Open-Source vs Cloud Engine:** This repository (`chalkmotion-mcp`, the offline `validate` CLI, and `skills/chalkmotion/SKILL.md`) is 100% MIT-licensed with zero runtime dependencies. Public tools (`chalkmotion_health`, `chalkmotion_list_styles`, `chalkmotion_draft_course_ad_prompt`, `chalkmotion_validate_scenes`) and `npx chalkmotion-mcp validate` run free with zero credits. Asset generation and parallel 30fps Chromium rendering run on ChalkMotion's managed cloud backend (`https://chalkmotion.app`), requiring a `cm_live_...` API key.
+
+<!--
+LAUNCH TIP: Drag & drop your 15–20s before→after .mp4 directly into GitHub's README editor here so it auto-plays above the fold.
+-->
+
+---
+
+## How BYO-Brain Works
+
+```text
+Local PDF / Codebase / Deck
+        │
+        ▼  1. Your coding agent reads source material locally
+chalkmotion_prepare_assets (+ optional chalkmotion_upload_asset)
+        │  -> Cartesia TTS (or BYO voice) + Soniox/Deepgram word timestamps + illustrated worlds/sprites
+        ▼  2. Your coding agent authors bespoke scene_0X.raw.html (HTML5/SVG/GSAP + window.__CM_SEEK)
+chalkmotion_validate_scenes  (free, offline craft & determinism linter)
+        │
+        ▼  3. Cloud parallel Chromium frame-stepping + WCAG contrast + word-synced captions + -16.5 LUFS mix
+chalkmotion_render_scene_pack -> 30fps HD MP4 + contact/QA grid
+```
+
+---
+
+## Quick Start (1 Minute)
+
+1. Sign in at **[chalkmotion.app/#pricing](https://chalkmotion.app/#pricing)** and create an API key (`cm_live_...`) under **MCP / API Keys**.
+2. Connect using **Hosted Streamable HTTP** (zero install) **or** the **local stdio bridge** (`npx -y chalkmotion-mcp`, recommended when uploading local files up to 25 MB or reading local `work_dir` scene folders).
+
+### Option A: Hosted Streamable HTTP (Zero Install)
+
+```json
+{
+  "mcpServers": {
+    "chalkmotion": {
+      "url": "https://chalkmotion.app/mcp",
+      "headers": {
+        "Authorization": "Bearer cm_live_your_key_here"
+      }
+    }
+  }
+}
+```
+
+### Option B: Local stdio Bridge (`npx -y chalkmotion-mcp`)
+
+Works in **Cursor**, **Antigravity**, **Windsurf**, **Codex**, and **Claude Desktop** (supports direct `file_path` uploads up to 25 MB and automatic `work_dir` scene discovery):
+
+```json
+{
+  "mcpServers": {
+    "chalkmotion": {
+      "command": "npx",
+      "args": ["-y", "chalkmotion-mcp"],
+      "env": {
+        "CHALKMOTION_API_KEY": "cm_live_your_key_here"
+      }
+    }
+  }
+}
+```
+
+### Claude Code (One-Liner)
+
+```bash
+claude mcp add chalkmotion -e CHALKMOTION_API_KEY=cm_live_your_key_here -- npx -y chalkmotion-mcp
+```
+
+Or connect directly via Hosted Streamable HTTP:
+
+```bash
+claude mcp add --transport http chalkmotion https://chalkmotion.app/mcp \
+  --header "Authorization: Bearer cm_live_your_key_here"
+```
+
+### Install the Coding Agent Skill
+
+Give your coding agent the exact HTML5/SVG/GSAP craft contract (`window.__CM_SEEK(t)`, illustrated worlds, caption safe zones, anti-slide-deck rules):
+
+```bash
+npx skills add chalkmotion-app/chalkmotion-mcp
+```
+
+Or copy [`skills/chalkmotion/SKILL.md`](./skills/chalkmotion/SKILL.md) directly into `.claude/skills/chalkmotion/`, `.cursor/skills/chalkmotion/`, or your Antigravity skills folder.
+
+---
+
+## Free Offline Scene Validator CLI (Zero API Key)
+
+Lint any agent-authored `scene_0X.raw.html` file or directory locally before spending render credits:
+
+```bash
+npx -y chalkmotion-mcp validate ./examples/scene_01.raw.html
+npx -y chalkmotion-mcp validate ./my-scenes --aspect 16:9 --json
+```
+
+Checks:
+- `<!doctype html>` declaration and local `<script src="./gsap.min.js"></script>`
+- Deterministic `window.__CM_SEEK(t)` seek hook + `window.__CM_SEEK(0)` initial pose
+- Zero external `<script>` / `<link>` CDNs (guaranteed deterministic offline Chromium capture)
+- `#camera_rig` container, `backdrop-filter` hazard check, canvas dimensions, tween count, and local asset references
+
+---
+
+## MCP Tools Reference
+
+| Tool | Auth | Purpose |
+| :--- | :---: | :--- |
+| `chalkmotion_health` | Public (Free) | Check live capabilities (E2B readiness, STT, style counts, hosted MCP URL) |
+| `chalkmotion_list_styles` | Public (Free) | Browse 16:9 & 9:16 styles, swatches, and cost estimates |
+| `chalkmotion_draft_course_ad_prompt` | Public (Free) | Zero-credit 5-beat 16:9 brief builder across worldwide languages |
+| `chalkmotion_validate_scenes` | Public (Free) | Offline HTML5/SVG/GSAP determinism & craft linter before rendering |
+| `chalkmotion_prepare_assets` | API Key | Step 1: Cartesia TTS (or BYO voice) + word timestamps + starter/BYO art (`await_uploads: true` to upload files first) |
+| `chalkmotion_upload_asset` | API Key | Stream local voice recordings, hero images, 2×2 sprite sheets, or logos (`file_path` up to 25 MB or `content_base64`) |
+| `chalkmotion_start_prepare` | API Key | Kick off cloud asset prep after uploading BYO files |
+| `chalkmotion_get_byob_job` | API Key | Poll status, signed preview URLs, word cues, QA grid & final MP4 URL |
+| `chalkmotion_render_scene_pack` | API Key | Step 3: WCAG contrast check, word-synced captions, parallel 30fps HD Chromium render, `-16.5 LUFS` audio master |
+| `chalkmotion_decide_style` | API Key | Ask the style director to recommend the strongest `style_id` |
+| `chalkmotion_list_jobs` | API Key | List cloud video & BYO-Brain jobs with stage and MP4 URLs |
+| `chalkmotion_get_job_project` | API Key | Inspect a cloud job's editable project spec |
+| `chalkmotion_render_video` | API Key | Dispatch a prompt-mode cloud render (1–3 min, 1080p) |
+
+### MCP Resources
+- `chalkmotion://guides/flagship-styles` — When to pick each 16:9 flagship style
+- `chalkmotion://guides/byob-workflow` — End-to-end 1 → 200 scene BYO-Brain craft workflow
+
+---
+
+## How PDFs, Voice & Illustrated Worlds Work
+
+- **PDFs / Slide Decks / Codebases:** Your coding agent reads local PDFs, PPTX, DOCX, Markdown, or source files directly (and rasterizes key pages locally if needed), then structures teaching beats for `chalkmotion_prepare_assets`.
+- **Voice (Worldwide):** Use ChalkMotion's worldwide Cartesia voices (`voice_id: "auto"`, preset name, or any raw Cartesia voice UUID — with automatic RTL captions and Noto Sans fonts) **or** upload your own per-scene voice recordings (`skip_cartesia: true`, `audio_uploads` / `audio_urls`).
+- **Illustrated Worlds & Assets:** Illustrated full-bleed worlds + 2×2 chroma-sliced sprites are enabled by default (via ChalkMotion's managed starter pool or your own uploaded imagery via `hero_upload`, `sheet_uploads`, `asset_uploads`). Only set `skip_art: true` when supplying all visual assets yourself or intentionally authoring minimalist pure-vector scenes.
+
+---
+
+## Examples
+
+See [`examples/`](./examples/) for starter prompts and a valid [`scene_01.raw.html`](./examples/scene_01.raw.html) you can lint immediately with:
+
+```bash
+npm run validate:example
+```
+
+---
+
+## Troubleshooting
+
+- **Node version error:** `chalkmotion-mcp` requires **Node.js >= 22.0.0** (uses built-in `fetch` and `AbortSignal.timeout` with zero external packages). Check with `node -v`.
+- **Missing API key / 401:** Generate a `cm_live_...` key at [chalkmotion.app/#pricing](https://chalkmotion.app/#pricing) and set `CHALKMOTION_API_KEY` in your MCP client's `env` block.
+- **Upload rejected:** Asset upload names must start with `byob_` (e.g., `byob_logo.png`, `byob_vo_01.mp3`) and be ≤ 25 MB.
+
+---
+
+## Development & Tests
+
+```bash
+npm test
+npm run validate:example
+```
+
+- Security policy: [SECURITY.md](./SECURITY.md)
+- Contributing guide: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Agent-readable index: [llms.txt](./llms.txt)
+- License: **[MIT](./LICENSE)**

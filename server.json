@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.chalkmotion-app/chalkmotion-mcp",
+  "title": "ChalkMotion Studio",
+  "description": "Turn codebases, PDFs & decks into 30fps animated videos from Claude Code, Cursor & Codex.",
+  "websiteUrl": "https://chalkmotion.app",
+  "repository": {
+    "url": "https://github.com/chalkmotion-app/chalkmotion-mcp",
+    "source": "github"
+  },
+  "version": "1.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "chalkmotion-mcp",
+      "version": "1.2.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CHALKMOTION_API_KEY",
+          "description": "Self-serve API key (cm_live_...) from https://chalkmotion.app/#pricing. Optional for public/offline tools; required for cloud asset prep & 30fps rendering.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://chalkmotion.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token using your ChalkMotion API key (Bearer cm_live_...). Optional for public tools.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string",
+          "placeholder": "Bearer cm_live_..."
+        }
+      ]
+    }
+  ]
+}
