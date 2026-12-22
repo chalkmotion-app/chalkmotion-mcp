@@ -2,6 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/chalkmotion-mcp.svg)](https://www.npmjs.com/package/chalkmotion-mcp)
 [![CI](https://github.com/chalkmotion-app/chalkmotion-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/chalkmotion-app/chalkmotion-mcp/actions/workflows/ci.yml)
+[![Glama MCP Server](https://glama.ai/mcp/servers/chalkmotion-app/chalkmotion-mcp/badge)](https://glama.ai/mcp/servers/chalkmotion-app/chalkmotion-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 22](https://img.shields.io/badge/node-%3E%3D22.0.0-brightgreen.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](#)
@@ -162,6 +163,16 @@ npm run validate:example
 - **Node version error:** `chalkmotion-mcp` requires **Node.js >= 22.0.0** (uses built-in `fetch` and `AbortSignal.timeout` with zero external packages). Check with `node -v`.
 - **Missing API key / 401:** Generate a `cm_live_...` key at [chalkmotion.app/#pricing](https://chalkmotion.app/#pricing) and set `CHALKMOTION_API_KEY` in your MCP client's `env` block.
 - **Upload rejected:** Asset upload names must start with `byob_` (e.g., `byob_logo.png`, `byob_vo_01.mp3`) and be ≤ 25 MB.
+
+---
+
+## Try Online & Inspect Tools (Glama)
+
+You can browse `chalkmotion-mcp`'s tool schemas, check its quality score, or test public tools online using the [MCP Inspector](https://glama.ai/mcp/inspector) via our official [Glama MCP server listing](https://glama.ai/mcp/servers/chalkmotion-app/chalkmotion-mcp):
+
+<a href="https://glama.ai/mcp/servers/chalkmotion-app/chalkmotion-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/chalkmotion-app/chalkmotion-mcp/badge" alt="ChalkMotion MCP Server" />
+</a>
 
 ---
 
