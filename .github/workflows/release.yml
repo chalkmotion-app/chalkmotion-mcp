@@ -28,7 +28,13 @@ jobs:
             echo "Tag $TAG_VER does not match package.json version $PKG_VER"
             exit 1
           fi
-      - name: Publish to npm
-        run: npm publish --provenance --access public
+      - name: Publish to npm (if not already published)
+        run: |
+          PKG_VER="$(node -p 'require("./package.json").version')"
+          if npm view "chalkmotion-mcp@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "chalkmotion-mcp@${PKG_VER} is already published on npm — skipping duplicate publish."
+            exit 0
+          fi
+          npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
