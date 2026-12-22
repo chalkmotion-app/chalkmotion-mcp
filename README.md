@@ -13,9 +13,13 @@ Turn **any codebase, product brief, pitch deck, PDF, or syllabus** into 30fps an
 
 > **Open-Source vs Cloud Engine:** This repository (`chalkmotion-mcp`, the offline `validate` CLI, and `skills/chalkmotion/SKILL.md`) is 100% MIT-licensed with zero runtime dependencies. Public tools (`chalkmotion_health`, `chalkmotion_list_styles`, `chalkmotion_draft_course_ad_prompt`, `chalkmotion_validate_scenes`) and `npx chalkmotion-mcp validate` run free with zero credits. Asset generation and parallel 30fps Chromium rendering run on ChalkMotion's managed cloud backend (`https://chalkmotion.app`), requiring a `cm_live_...` API key.
 
-<!--
-LAUNCH TIP: Drag & drop your 15–20s before→after .mp4 directly into GitHub's README editor here so it auto-plays above the fold.
--->
+<p align="center">
+  <a href="https://github.com/chalkmotion-app/chalkmotion-mcp/releases/download/v1.2.0/chalkmotion-mcp-launch-demo.mp4">
+    <img src="./assets/demo-preview.gif" alt="ChalkMotion MCP — Flat PDF to 30fps Animated Explainer Demo" width="720" />
+  </a>
+  <br />
+  <sub><em>Before → After: flat textbook PDF turned into a 30fps illustrated HTML5/SVG/GSAP animated explainer via ChalkMotion BYO-Brain (<a href="https://github.com/chalkmotion-app/chalkmotion-mcp/releases/download/v1.2.0/chalkmotion-mcp-launch-demo.mp4">watch full 30fps HD MP4 with voiceover</a>).</em></sub>
+</p>
 
 ---
 
