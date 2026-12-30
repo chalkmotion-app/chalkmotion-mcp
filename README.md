@@ -1,3 +1,10 @@
+> [!WARNING]
+> **This package was retired on 31 December 2026.**
+> The hosted ChalkMotion MCP server at `https://chalkmotion.app/mcp`, its API keys and BYO-Brain rendering have been switched off, so `chalkmotion-mcp` can no longer generate assets or start renders. The offline `validate` command still runs.
+> ChalkMotion is now a web app that turns a lesson into a narrated chalkboard video: **https://chalkmotion.app**
+>
+> Everything below is kept for reference only.
+
 # ChalkMotion MCP Server (`chalkmotion-mcp`)
 
 [![npm version](https://img.shields.io/npm/v/chalkmotion-mcp.svg)](https://www.npmjs.com/package/chalkmotion-mcp)
